@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Lampe Connectée - ESP32 + Firebase</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Contrôle Lampe</h1>
+        <p class="subtitle">ESP32 — Connexion Firebase</p>
+
+        <div class="card">
+            <div class="lamp-container">
+                <div class="lamp-visual">
+                    <div class="lamp-base"></div>
+                    <div class="lamp-pole"></div>
+                    <div class="lamp-head">
+                        <div class="lamp-bulb" id="lampBulb">
+                            <div class="lamp-glow"></div>
+                        </div>
+                        <div class="lamp-shade"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-indicator">
+                <span class="status-dot offline" id="statusDot">●</span>
+                <span id="connectionStatus">HORS LIGNE</span>
+            </div>
+
+            <button id="btnConnect" class="btn btn-primary">📡 Se Connecter</button>
+
+            <div class="time-info">
+                <div class="time-row">
+                    <span class="time-label">💡 Allumée à :</span>
+                    <span class="time-value" id="timeOn">--:--:--</span>
+                </div>
+                <div class="time-row">
+                    <span class="time-label">🌙 Éteinte à :</span>
+                    <span class="time-value" id="timeOff">--:--:--</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="btnAllumer" class="btn btn-on" disabled>
+                    <span class="btn-icon">💡</span>
+                    <span class="btn-label">Allumer</span>
+                </button>
+                <button id="btnEteindre" class="btn btn-off" disabled>
+                    <span class="btn-icon">🌙</span>
+                    <span class="btn-label">Éteindre</span>
+                </button>
+            </div>
+
+            <button id="btnVoice" class="btn btn-voice" disabled>
+                <span class="btn-icon">🎤</span>
+                <span class="btn-label">Commande Vocale</span>
+            </button>
+        </div>
+
+        <footer>
+            <p>ESP32 + Firebase Realtime Database | Lampe connectée</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
